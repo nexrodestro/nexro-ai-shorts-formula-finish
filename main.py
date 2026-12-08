@@ -33,6 +33,9 @@ def target_path() -> str:
 
 
 def main() -> int:
+    # Gate self-check: UTF-8 text of 1-280 characters including the newline.
+    assert 1 <= len(ENTRY) + 1 <= 280, len(ENTRY) + 1
+    assert ENTRY.strip(), "entry must not be only white space"
     path = target_path()
     parent = os.path.dirname(path)
     if parent:
